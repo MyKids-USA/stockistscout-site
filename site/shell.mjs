@@ -266,7 +266,7 @@ ${COUNTRIES.filter((c) => c.region === r.id).map((c) => `          <li>${flagImg
       <span class="cmap-tip" hidden></span>
       <figcaption class="cmap-legend">
         <span class="cmap-key"><i class="cmap-sw" aria-hidden="true"></i>${t(co ? { en: 'Agents find companies here', es: 'Los agentes encuentran empresas aquí', fr: 'Les agents trouvent des entreprises ici', pt: 'Os agentes encontram empresas aqui', zh: '智能体在这里寻找企业' } : { en: 'Agents find stores here', es: 'Los agentes encuentran tiendas aquí', fr: 'Les agents trouvent des boutiques ici', pt: 'Os agentes encontram lojas aqui', zh: '智能体在这里寻找零售店' })}</span>
-        <span class="cmap-key"><i class="cmap-sw cmap-sw-soon" aria-hidden="true"></i>${t({ en: 'Coming soon', es: 'Próximamente', fr: 'Bientôt', pt: 'Em breve', zh: '即将推出' })}</span>
+${COMING_SOON.length ? `        <span class="cmap-key"><i class="cmap-sw cmap-sw-soon" aria-hidden="true"></i>${t({ en: 'Coming soon', es: 'Próximamente', fr: 'Bientôt', pt: 'Em breve', zh: '即将推出' })}</span>` : ''}
       </figcaption>
     </figure>
 ${COUNTRIES.flatMap((c) => c.dots || []).map((c) => `    ${t(c, 'span', ` class="cmap-name" data-iso="${c.iso}" hidden`)}`).join('\n')}
