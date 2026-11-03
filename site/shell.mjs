@@ -183,9 +183,9 @@ export const FLAG_ISOS = () => [...COUNTRIES, ...COMING_SOON].map((c) => c.iso);
 export const MAP_PLACES = COUNTRIES.flatMap((c) => [c, ...(c.dots || [])]);
 /* Next in line (shown on the map in a lighter green, and as the line under the chips): not on any list above until it moves
    into COUNTRIES. `soon` is the line in each attribute language; dictionary languages translate its English. */
-export const COMING_SOON = [
-  { iso: 'PT', num: '620', en: 'Portugal', soon: { en: 'Portugal: coming soon', es: 'Portugal: próximamente', fr: 'Portugal : bientôt', pt: 'Portugal: em breve', zh: '葡萄牙：即将推出' } },
-];
+// Empty since 3 Nov 2026 (Aharon): Portugal came off, no answer from Portugal yet. Its line was
+// { iso: 'PT', num: '620', en: 'Portugal', soon: { en: 'Portugal: coming soon', es: 'Portugal: próximamente', fr: 'Portugal : bientôt', pt: 'Portugal: em breve', zh: '葡萄牙：即将推出' } }
+export const COMING_SOON = [];
 const REGIONS = [
   { id: 'americas', en: 'Americas', es: 'América', fr: 'Amériques', pt: 'Américas', zh: '美洲' },
   { id: 'caribbean', en: 'Caribbean islands', es: 'Islas del Caribe', fr: 'Îles des Caraïbes', pt: 'Ilhas do Caribe', zh: '加勒比群岛' },
