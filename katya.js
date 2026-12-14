@@ -16,7 +16,7 @@
   window.__katyaLoaded = true;
 
   var API = 'https://api.binsusa.com/api/stockistscout/katya';
-  var SDK_URL = 'https://unpkg.com/@heygen/liveavatar-web-sdk@0.0.18/dist/index.umd.js';
+  var SDK_URL = 'https://unpkg.com/@heygen/liveavatar-web-sdk@0.0.23/dist/index.umd.js';
   var EMAIL = 'sales@stockistscout.com';
   // /zh/ pages say lang="zh-CN": the language is its first two letters. Her backend may still answer 'zh' in English.
   // Traditional Chinese (/zh-hant/, lang="zh-Hant", 17 Oct 2026) is the whole tag: its texts come from window.SS_I18N.
@@ -288,7 +288,7 @@
       }
       if (!data || !data.session_token) throw new Error('token');
 
-      s = new SDK.LiveAvatarSession(data.session_token, {});
+      s = new SDK.LiveAvatarSession(data.session_token, { voiceChat: { autoStart: false } });
       session = s; callLabel();
       s.on('session.stream_ready', function () {
         if (session !== s) return;
