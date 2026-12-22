@@ -19,7 +19,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PAGES = join(HERE, '..', 'pages');
 const KEY = process.env.ANTHROPIC_API_KEY;
 if (!KEY) throw new Error('ANTHROPIC_API_KEY is not set');
-const MODEL = process.env.MODEL || 'claude-sonnet-5-5';
+const MODEL = process.env.MODEL || 'claude-sonnet-5-6';
 
 const STYLE = {
   es: 'neutral Latin American Spanish, addressing the reader as “tú”, as the rest of the site does',
@@ -71,7 +71,7 @@ ${glossary(lang)}`;
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: 16000, system, messages: [{ role: 'user', content: JSON.stringify(batch) }] }),
+        body: JSON.stringify({ model: MODEL, max_tokens: 16000, output_config: { effort: 'high' }, system, messages: [{ role: 'user', content: JSON.stringify(batch) }] }),
       });
       const d = await r.json();
       const text = d.content?.map((c) => c.text || '').join('') ?? '';
