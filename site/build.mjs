@@ -8,7 +8,7 @@
  *
  * Pages are HTML fragments that start with a JSON comment holding their metadata:
  *   <!--{"path":"/pricing","title":"Pricing","titleEs":"Precios","description":"..."}-->
- * Placeholders inside a fragment: {{CTA_BUTTON}} {{CTA_BUTTON_LIGHT}} {{SHOPIFY_BUTTON}} {{CTA}}
+ * Placeholders inside a fragment: {{CTA_BUTTON}} {{CTA_BUTTON_LIGHT}} {{SHOPIFY_BUTTON}} {{APP_STORE}} {{CTA}}
  * {{WAITLIST_FORM}} (the waitlist form, one per page), {{CONTACT_EMAIL}},
  * {{AGENTS}} / {{AGENTS_FULL}} (the eight agent cards, short and long) and
  * {{AVATAR:Name}} (one agent's picture) and {{CUSTOM_AVATARS}} (the custom-agent avatar gallery),
@@ -28,7 +28,7 @@ import { mkdirSync, copyFileSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import { writeFlags } from './flags.mjs';
 import { FLAG_ISOS } from './shell.mjs';
-import { folderOf, attrKey, LANGUAGES, SITE_LANGUAGES, ATTR_LANGUAGES, dictFile, countryList, countriesSection, heroFlags, faqCountryGroups, countryCount, localizeMap, pathIn, page, ctaBand, ctaButton, shopifyButton, waitlistForm, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DIGITS, CONTACT_TEL, US_FLAG, flagPhones, ORIGIN, INDEXABLE, AGENTS, agentImg, attr, APP_URL, VIDEO_IDS, TUTORIAL_IDS } from './shell.mjs';
+import { folderOf, attrKey, LANGUAGES, SITE_LANGUAGES, ATTR_LANGUAGES, dictFile, countryList, countriesSection, heroFlags, faqCountryGroups, countryCount, localizeMap, pathIn, page, ctaBand, ctaButton, shopifyButton, appStoreBadge, waitlistForm, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DIGITS, CONTACT_TEL, US_FLAG, flagPhones, ORIGIN, INDEXABLE, AGENTS, agentImg, attr, APP_URL, VIDEO_IDS, TUTORIAL_IDS } from './shell.mjs';
 
 import { lpPages } from './lp.mjs';
 import { collectStrings, scriptStrings, ATTRS, WHY_LABEL } from './i18n/strings.mjs';
@@ -81,6 +81,7 @@ function fill(html, path = '') {
     .replaceAll('{{CTA_BUTTON}}', ctaButton('btn-primary'))
     .replaceAll('{{CTA_BUTTON_LIGHT}}', ctaButton('btn-light'))
     .replaceAll('{{SHOPIFY_BUTTON}}', shopifyButton('btn-ghost'))
+    .replaceAll('{{APP_STORE}}', appStoreBadge())
     .replaceAll('{{CTA}}', ctaBand())
     .replaceAll('{{WAITLIST_FORM}}', waitlistForm())
     .replaceAll('{{CONTACT_EMAIL}}', CONTACT_EMAIL)
@@ -214,6 +215,10 @@ function localizedImages(document, lang) {
   }
   for (const img of document.querySelectorAll('img[src="/video/sample.gif"]')) img.setAttribute('src', sampleIn('/video/sample.gif', `/video/sample-${lc}.gif`));
   const inLang = (url) => {
+    if (/^\/img\/app-store\/badge-en\.svg(\?|$)/.test(url || '')) {
+      const b = `/img/app-store/badge-${lc}.svg`;
+      return existsExactly(b) ? b : null;
+    }
     const m = /^(\/img\/(?:app|video)\/[\w-]+)-en\.jpg(?:\?v=\w+)?$/.exec(url || '');
     if (!m) return null;
     // File names are lower case (zh-Hant → katya-zh-hant.jpg), and the file must exist with exactly that spelling: macOS
