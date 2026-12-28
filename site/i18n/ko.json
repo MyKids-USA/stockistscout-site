@@ -725,6 +725,7 @@
  "Your agents stop sending until your plan’s next month starts, or until you move up a plan. You are never charged extra without asking for it.": "요금제의 다음 달이 시작되거나 상위 요금제로 바꿀 때까지 에이전트가 발송을 멈춥니다. 요청하지 않은 추가 요금은 절대 청구되지 않습니다.",
  "How am I billed?": "어떻게 청구되나요?",
  "Monthly. If you installed the app from the Shopify App Store, Shopify bills your plan on your Shopify invoice. If you opened your account on our website, you pay by card through Stripe, and we never see your card number. The prices are the same.": "월별로 청구됩니다. Shopify App Store에서 앱을 설치하셨다면 Shopify가 요금제를 Shopify 청구서에 포함해 청구합니다. 저희 웹사이트에서 계정을 여셨다면 Stripe를 통해 카드로 결제하며, 저희는 카드 번호를 절대 볼 수 없습니다. 가격은 동일합니다.",
+ "If you subscribe inside the iPhone or iPad app, Apple bills your Apple account every month. The monthly prices are the same.": "iPhone 또는 iPad 앱에서 구독하시면 Apple이 매월 고객님의 Apple 계정으로 청구합니다. 월 요금은 동일합니다.",
  "Can I cancel or change plans?": "해지하거나 요금제를 바꿀 수 있나요?",
  "Yes, whenever you want. Monthly plans have no contract: if you cancel, you are not charged again. Corporate plans for hotel chains are different: an <a href=\"/corporate-agreement\">annual agreement</a> of 12 months that renews unless either side gives notice 60 days before the end; the number of users can only go down at renewal.": "네, 언제든지 가능합니다. 월 요금제에는 약정이 없어서 해지하면 더 이상 청구되지 않습니다. 호텔 체인용 기업 요금제는 다릅니다. 12개월 <a href=\"/corporate-agreement\">연간 계약</a>이며, 어느 쪽이든 종료 60일 전에 통지하지 않으면 갱신됩니다. 사용자 수는 갱신 시에만 줄일 수 있습니다.",
  "Is there a catch to the trial?": "무료 체험에 함정이 있나요?",
