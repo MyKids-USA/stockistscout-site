@@ -725,6 +725,7 @@
  "Your agents stop sending until your plan’s next month starts, or until you move up a plan. You are never charged extra without asking for it.": "プランの翌月が始まるか、上位プランに変更するまで、エージェントは送信を停止します。ご依頼なしに追加料金が発生することはありません。",
  "How am I billed?": "請求はどのように行われますか？",
  "Monthly. If you installed the app from the Shopify App Store, Shopify bills your plan on your Shopify invoice. If you opened your account on our website, you pay by card through Stripe, and we never see your card number. The prices are the same.": "毎月です。Shopify App Storeからアプリをインストールした場合は、ShopifyがShopifyの請求書でプラン料金を請求します。当社のWebサイトでアカウントを開設した場合は、Stripeを通じてカードでお支払いいただき、当社がカード番号を見ることはありません。料金は同じです。",
+ "If you subscribe inside the iPhone or iPad app, Apple bills your Apple account every month. The monthly prices are the same.": "iPhoneまたはiPadのアプリ内で登録した場合は、Appleが毎月お客様のAppleアカウントに請求します。月額料金は同じです。",
  "Can I cancel or change plans?": "解約やプラン変更はできますか？",
  "Yes, whenever you want. Monthly plans have no contract: if you cancel, you are not charged again. Corporate plans for hotel chains are different: an <a href=\"/corporate-agreement\">annual agreement</a> of 12 months that renews unless either side gives notice 60 days before the end; the number of users can only go down at renewal.": "はい、いつでも可能です。月額プランに契約期間の縛りはなく、解約すればそれ以降は請求されません。ホテルチェーン向けの法人プランは異なり、12か月の<a href=\"/corporate-agreement\">年間契約</a>で、いずれかの当事者が終了の60日前までに通知しない限り更新されます。ユーザー数の削減は更新時にのみ可能です。",
  "Is there a catch to the trial?": "トライアルに何か落とし穴はありますか？",
