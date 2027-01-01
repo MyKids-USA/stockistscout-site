@@ -388,6 +388,17 @@ export function appStoreBadge() {
   return `<a class="app-store" href="${IOS_APP_URL}" target="_blank" rel="noopener" data-cta="app-store"><img src="/img/app-store/badge-en.svg" data-es-src="/img/app-store/badge-es.svg" data-fr-src="/img/app-store/badge-fr.svg" data-pt-src="/img/app-store/badge-pt.svg" data-zh-src="/img/app-store/badge-zh.svg" alt="Download on the App Store" data-es-alt="Descárgalo en el App Store" data-fr-alt="Télécharger dans l'App Store" data-pt-alt="Baixar na App Store" data-zh-alt="在 App Store 下载" height="48"></a>`;
 }
 
+export const ANDROID_APP_URL = 'https://play.google.com/store/apps/details?id=com.stockistscout.app';
+/** Google's own Google Play badge (Android phones and tablets, 31 Dec 2026), never redrawn: only its transparent margin was
+ * trimmed, so it stands as tall as Apple's. Languages without a file here keep the English one. */
+export function googlePlayBadge() {
+  return `<a class="app-store" href="${ANDROID_APP_URL}" target="_blank" rel="noopener" data-cta="google-play"><img src="/img/app-store/google-en.png" data-es-src="/img/app-store/google-es.png" alt="Get it on Google Play" data-es-alt="Disponible en Google Play" data-fr-alt="Disponible sur Google Play" data-pt-alt="Disponível no Google Play" data-zh-alt="在 Google Play 下载" height="48"></a>`;
+}
+/** Both stores, side by side; they wrap on a narrow phone. */
+export function appBadges() {
+  return `<div class="app-badges">${appStoreBadge()}${googlePlayBadge()}</div>`;
+}
+
 /** Changes whenever site.css changes, so a browser never pairs new HTML with an old cached stylesheet. */
 const CSS_VERSION = createHash('sha256').update(readFileSync(new URL('../site.css', import.meta.url))).digest('hex').slice(0, 10);
 /** The ad landing pages' own stylesheet (lp.css, 18 Oct 2026), loaded only by them. */
@@ -627,7 +638,7 @@ function footer() {
         <a href="${CONTACT_TEL}" aria-label="Call ${CONTACT_PHONE_DIGITS}" data-es-label="Llamar al ${CONTACT_PHONE_DIGITS}" data-pt-label="Ligar para ${CONTACT_PHONE_DIGITS}" data-zh-label="拨打 ${CONTACT_PHONE_DIGITS}"><span class="tel-num">${US_FLAG}${CONTACT_PHONE} · ${CONTACT_PHONE_DIGITS}</span></a>
         <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
       </p>
-      ${appStoreBadge()}
+      ${appBadges()}
     </div>
     <nav aria-label="Product" data-es-label="Producto" data-fr-label="Produit" data-pt-label="Produto" data-zh-label="产品">
       <h2 data-es="Producto" data-fr="Produit" data-pt="Produto" data-zh="产品">Product</h2>
