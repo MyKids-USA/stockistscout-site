@@ -28,7 +28,7 @@ import { mkdirSync, copyFileSync } from 'node:fs';
 import { parseHTML } from 'linkedom';
 import { writeFlags } from './flags.mjs';
 import { FLAG_ISOS } from './shell.mjs';
-import { folderOf, attrKey, LANGUAGES, SITE_LANGUAGES, ATTR_LANGUAGES, dictFile, countryList, countriesSection, heroFlags, faqCountryGroups, countryCount, localizeMap, pathIn, page, ctaBand, ctaButton, shopifyButton, appStoreBadge, waitlistForm, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DIGITS, CONTACT_TEL, US_FLAG, flagPhones, ORIGIN, INDEXABLE, AGENTS, agentImg, attr, APP_URL, VIDEO_IDS, TUTORIAL_IDS } from './shell.mjs';
+import { folderOf, attrKey, LANGUAGES, SITE_LANGUAGES, ATTR_LANGUAGES, dictFile, countryList, countriesSection, heroFlags, faqCountryGroups, countryCount, localizeMap, pathIn, page, ctaBand, ctaButton, shopifyButton, appBadges, waitlistForm, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DIGITS, CONTACT_TEL, US_FLAG, flagPhones, ORIGIN, INDEXABLE, AGENTS, agentImg, attr, APP_URL, VIDEO_IDS, TUTORIAL_IDS } from './shell.mjs';
 
 import { lpPages } from './lp.mjs';
 import { collectStrings, scriptStrings, ATTRS, WHY_LABEL } from './i18n/strings.mjs';
@@ -81,7 +81,7 @@ function fill(html, path = '') {
     .replaceAll('{{CTA_BUTTON}}', ctaButton('btn-primary'))
     .replaceAll('{{CTA_BUTTON_LIGHT}}', ctaButton('btn-light'))
     .replaceAll('{{SHOPIFY_BUTTON}}', shopifyButton('btn-ghost'))
-    .replaceAll('{{APP_STORE}}', appStoreBadge())
+    .replaceAll('{{APP_STORE}}', appBadges())
     .replaceAll('{{CTA}}', ctaBand())
     .replaceAll('{{WAITLIST_FORM}}', waitlistForm())
     .replaceAll('{{CONTACT_EMAIL}}', CONTACT_EMAIL)
